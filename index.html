@@ -4,15 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TVA 管理系統</title>
-<meta name="description" content="TVA 維修紀錄管理系統：客戶、主機校正維修、標案與帳號管理">
-<meta name="theme-color" content="#18181b">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TVA">
 <style>
 :root{
   --bg:#f4f4f5; --surface:#ffffff; --surface-2:#fafafa; --surface-3:#f0f0f1;
@@ -41,7 +32,7 @@ svg.icon.sm{width:16px;height:16px}
 
 /* ---------- Login ---------- */
 #loginSection{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;background:#27272a}
-#loginSection::before{content:"";position:absolute;inset:0;background:url('bg.jpg') center/cover no-repeat,radial-gradient(ellipse 60% 38% at 72% 18%,rgba(255,255,255,.20),transparent 60%),radial-gradient(ellipse 45% 30% at 18% 82%,rgba(255,255,255,.10),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 92px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 120px),linear-gradient(165deg,#3f3f46 0%,#27272a 42%,#131316 100%);filter:grayscale(85%) brightness(.72) contrast(1.05);transform:scale(1.02)}
+#loginSection::before{content:"";position:absolute;inset:0;background:url('bg.jpg') center/cover no-repeat;filter:grayscale(85%) brightness(.55) contrast(1.05);transform:scale(1.02)}
 #loginSection::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.35),rgba(9,9,11,.62))}
 .login-box{position:relative;z-index:1;width:100%;max-width:400px;background:var(--surface);border-radius:20px;padding:36px 32px 30px;box-shadow:var(--shadow-lg)}
 .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -105,7 +96,7 @@ svg.icon.sm{width:16px;height:16px}
 /* ---------- Dashboard ---------- */
 .greeting{margin:2px 0 4px;font-size:24px;font-weight:800;letter-spacing:.01em}
 .greeting-sub{color:var(--muted);margin:0 0 22px;font-size:14px}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .stat-label{color:var(--muted);font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
 .stat-label .icon{width:16px;height:16px;color:var(--faint)}
@@ -228,7 +219,7 @@ th.sortable:hover{color:var(--ink);background:#e9e9eb}
 /* ---------- Responsive ---------- */
 @media (max-width:1020px){
   .module-grid{grid-template-columns:repeat(2,1fr)}
-  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(3,1fr);gap:12px}
   .form-grid{grid-template-columns:repeat(2,1fr)}
   .form-grid .span3{grid-column:span 2}
 }
@@ -245,6 +236,8 @@ th.sortable:hover{color:var(--ink);background:#e9e9eb}
   .table-card{display:none}
   .card-list{display:flex}
   .greeting{font-size:21px}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-grid .stat-card:last-child{grid-column:span 2}
   .card{padding:18px 16px}
   .form-grid{grid-template-columns:1fr}
   .form-grid .span2,.form-grid .span3{grid-column:span 1}
@@ -293,7 +286,6 @@ th.sortable:hover{color:var(--ink);background:#e9e9eb}
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
     <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h6l1.5 2h3L15 13h6"/></symbol>
@@ -388,11 +380,6 @@ th.sortable:hover{color:var(--ink);background:#e9e9eb}
             <div class="stat-label"><svg class="icon"><use href="#i-calendar"/></svg>本月紀錄</div>
             <div class="stat-value" id="statMonthRecords">—</div>
             <div class="stat-note">本月維修／校正筆數</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label"><svg class="icon"><use href="#i-clock"/></svg>待處理</div>
-            <div class="stat-value" id="statPending">—</div>
-            <div class="stat-note">狀態非「完成」的案件</div>
           </div>
         </div>
         <h4 class="section-title">功能模組</h4>
@@ -1101,11 +1088,9 @@ function updateStats() {
     const now = new Date();
     const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
     const monthCount = database.filter((r) => String(r.date || "").startsWith(monthPrefix)).length;
-    const pending = database.filter((r) => !String(r.status || "").includes("完成")).length;
     $("statCustomers").textContent = uniqueCustomers;
     $("statInstruments").textContent = uniqueSerials;
     $("statMonthRecords").textContent = monthCount;
-    $("statPending").textContent = pending;
     $("statsFooter").textContent = `目前此系統累積有 ${uniqueCustomers} 間客戶，${uniqueSerials} 台儀器`;
 }
 
@@ -1873,13 +1858,6 @@ $("analysisTaskSelect").addEventListener("change", filterAnalysisByTask);
 addContactRow();
 initFormDate();
 checkLoginSession();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* 離線快取註冊失敗不影響使用 */ });
-  });
-}
 </script>
 </body>
 </html>
